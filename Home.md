@@ -1,214 +1,311 @@
-# Lab #1 – Red – Interconexión
-## Navegación hacia disneyplus.com
+# Lab #1 – Interconexión de Red
+## Solución de Navegación para Pepito Pérez y Familia
 
-**Asignatura:** Redes y Comunicación de Datos  
-**Integrantes:** Esteban Sequeda Henao  
-**Fecha:** 21 de feb 2026  
+🎥 **Video de presentación:**  
+https://youtu.be/s3rhyPC7yEk
 
 ---
 
 # 1. Introducción
 
-El presente laboratorio tiene como objetivo diseñar e implementar una topología de red que permita a Pepito Pérez y su familia navegar en el sitio web `disneyplus.com` desde su hogar, utilizando dispositivos cableados e inalámbricos.
+El presente laboratorio tiene como objetivo diseñar e implementar una solución de red que permita a Pepito Pérez y su familia acceder al sitio web `disneyplus.com` desde su hogar utilizando dispositivos cableados e inalámbricos.
 
-La solución fue desarrollada y validada mediante **Cisco Packet Tracer**, simulando la red LAN/WLAN doméstica, la conexión WAN y el servidor remoto.
-
----
-
-# 2. Objetivo General
-
-Diseñar, implementar y validar una red LAN/WLAN conectada a una WAN simulada, demostrando la comunicación exitosa bajo los modelos **OSI** y **TCP/IP**.
+La solución fue desarrollada en **Cisco Packet Tracer**, integrando una red doméstica LAN/WLAN con un servidor remoto mediante la simulación de Internet utilizando el objeto **Cloud-PT**.
 
 ---
 
-# 3. Marco Teórico
+# 2. Descripción del Problema
 
-## 3.1 Tipos de Red
+Pepito Pérez y su familia necesitan navegar en `disneyplus.com` desde:
 
-- **LAN (Local Area Network):** Red que conecta dispositivos dentro del hogar.
-- **WLAN (Wireless LAN):** Red inalámbrica utilizada por dispositivos móviles.
-- **WAN (Wide Area Network):** Red que conecta la red doméstica con Internet.
+- PC
+- Laptop
+- Smartphone
 
----
-
-## 3.2 Topologías de Red
-
-Se analizaron las siguientes topologías:
-
-- Bus  
-- Anillo  
-- Malla  
-- Estrella  
-
-Se seleccionó la **topología estrella**, ya que:
-
-- Facilita la administración.
-- Permite escalabilidad.
-- Aísla fallos.
-- Es la más utilizada en redes domésticas.
+Utilizando red cableada e inalámbrica y demostrando técnicamente que la comunicación es exitosa bajo el modelo **OSI** y **TCP/IP**.
 
 ---
 
-## 3.3 Modelos de Comunicación
+# 3. Topología Propuesta
 
-### Modelo OSI
+Se implementó una **topología en estrella extendida**.
 
-1. Física  
-2. Enlace de Datos  
-3. Red  
-4. Transporte  
-5. Sesión  
-6. Presentación  
-7. Aplicación  
+## Estructura
 
-### Modelo TCP/IP
-
-1. Acceso a Red  
-2. Internet  
-3. Transporte  
-4. Aplicación  
-
----
-
-## 3.4 Protocolos Utilizados
-
-- **DHCP:** Asignación automática de direcciones IP.
-- **DNS:** Traducción de nombres de dominio a direcciones IP.
-- **HTTP:** Transferencia de páginas web.
-- **TCP:** Protocolo de transporte orientado a conexión.
-- **IP:** Direccionamiento lógico de paquetes.
-- **ICMP:** Protocolo utilizado para pruebas de conectividad (ping).
-
----
-
-# 4. Diseño de la Topología
-
-## 4.1 Componentes Utilizados
-
+- Dispositivos finales (PC, Laptop, Smartphone)
+- Switch (LAN)
+- Access Point (WLAN)
 - Router doméstico
-- Switch
-- PC cableada
-- Smartphone (WLAN)
-- Cloud-PT (simulación de Internet)
-- Servidor Web (Disney+)
+- Cloud-PT (Simulación WAN/Internet)
+- Router ISP
+- Servidor HTTP + DNS
+
+## Justificación
+
+- Facilidad de administración
+- Escalabilidad
+- Aislamiento de fallos
+- Uso común en redes reales domésticas
 
 ---
 
-## 4.2 Direccionamiento IP
+# 4. Tipos de Red Utilizados
 
-Red LAN: `192.168.1.0/24`  
-Gateway: `192.168.1.1`  
-Servidor remoto: `200.10.10.2`  
+## LAN
+Red cableada Ethernet dentro del hogar:
 
-Asignación dinámica mediante DHCP.
+Router → Switch → PC
 
----
+Se incluyó para validar conectividad por cable aunque el problema no lo exigía explícitamente.
 
-## 4.3 Diagrama de Red
+## WLAN
+Red inalámbrica mediante Access Point.
 
-*(Insertar aquí captura exportada desde Cisco Packet Tracer)*
+Aunque se pudo usar un Home Router con WiFi integrado, el ejercicio requería uso de switch, por lo que se decidió separar Access Point y switch.
 
----
-
-# 5. Implementación en Cisco Packet Tracer
-
-### Paso 1: Configuración del Router
-- Asignación de IP al gateway.
-- Activación del servicio DHCP.
-
-### Paso 2: Configuración del DNS
-- Registro del dominio `disneyplus.com` apuntando a la IP del servidor.
-
-### Paso 3: Configuración del Servidor Web
-- Activación del servicio HTTP.
-
-### Paso 4: Conexión a la Cloud (WAN)
-- Enlace entre router doméstico y red externa.
+## WAN
+Simulada con Cloud-PT para interconectar redes geográficamente separadas.
 
 ---
 
-# 6. Validación de la Comunicación
+# 5. Dispositivos y Funciones
 
-## 6.1 Prueba con Ping
+| Dispositivo | Función |
+|------------|----------|
+| Router | Capa 3 – Enrutamiento entre redes |
+| Switch | Capa 2 – Interconexión LAN |
+| Access Point | Conectividad WiFi IEEE 802.11 |
+| Servidor | Servicios HTTP y DNS |
+
+---
+
+# 6. Servicios Implementados
+
+- **DNS:** Traducción de dominio a IP
+- **HTTP:** Acceso web desde navegador
+
+---
+
+# 7. Modelos y Protocolos
+
+## Modelo OSI
+Física → Enlace → Red → Transporte → Sesión → Presentación → Aplicación
+
+## Modelo TCP/IP
+Acceso a Red → Internet → Transporte → Aplicación
+
+## Protocolos utilizados
+- IP
+- TCP
+- DNS
+- HTTP
+
+---
+
+# 8. Validación Técnica
+
+Se realizaron pruebas mediante:
+
+## 8.1 Ping por dirección IP
 
 ```bash
-ping 192.168.1.1
 ping 200.10.10.2
 ```
 
-Resultado: Respuesta exitosa (Reply).
+📷 Imagen:
+```
+foto/ping-ip.png
+```
+Descripción: Prueba de ping por IP desde el PC (Lab #1 – Interconexión de Red)
 
 ---
 
-## 6.2 Prueba con Navegador Web
+## 8.2 Ping por nombre de dominio
+
+```bash
+ping disneyplus.com
+```
+
+📷 Imagen:
+```
+foto/ping-dominio.png
+```
+Descripción: Resolución DNS y prueba de conectividad (Lab #1 – Interconexión de Red)
+
+---
+
+## 8.3 Navegación Web
+
+Acceso desde Web Browser:
 
 ```
 http://disneyplus.com
 ```
 
-Resultado: Carga exitosa de la página web.
+📷 Imagen:
+```
+foto/web-disneyplus.png
+```
+Descripción: Navegación exitosa al servidor HTTP (Lab #1 – Interconexión de Red)
 
 ---
 
-## 6.3 Validación en Modo Simulación
+# 9. Problemas y Soluciones Técnicas
 
-Se observó:
+## Problema: Routers no se comunicaban
 
-- Encapsulamiento del paquete.
-- Paso por switch.
-- Enrutamiento en el router.
-- Tránsito por la Cloud.
-- Respuesta del servidor.
+### Diagnóstico
+
+En Router_ISP:
+
+```
+Serial0/1/0.1    unassigned
+```
+
+La subinterfaz no tenía IP configurada.
 
 ---
 
-# 7. Resultados
+## Solución aplicada
 
-La red permitió comunicación exitosa entre los dispositivos locales y el servidor remoto.
+### Router_ISP
+
+```bash
+enable
+configure terminal
+interface serial0/1/0
+encapsulation frame-relay
+no shutdown
+exit
+
+interface serial0/1/0.1 point-to-point
+ip address 10.0.0.2 255.255.255.252
+frame-relay interface-dlci 102
+no shutdown
+```
+
+### Router1
+
+```bash
+interface serial0/1/0
+encapsulation frame-relay
+no shutdown
+exit
+
+interface serial0/1/0.1 point-to-point
+ip address 10.0.0.1 255.255.255.252
+frame-relay interface-dlci 102
+no shutdown
+```
+
+Verificación:
+
+```bash
+show frame-relay map
+ping 10.0.0.2
+```
+
+---
+
+# 10. Configuración Cloud-PT (Frame Relay)
+
+## Paso 1 — Conexión física
+
+- Router1 Serial → Cloud Serial0
+- Router_ISP Serial → Cloud Serial1
+- Solo un extremo debe ser DCE
+
+## Paso 2 — Configurar Frame Relay en Cloud
+
+- From Port: Serial0
+- To Port: Serial1
+- DLCI: 102
+- Add
+
+## Paso 3 — Verificar
+
+```bash
+show frame-relay map
+```
+
+Debe indicar:
+
+```
+status defined, active
+```
+
+---
+
+# 11. Beneficio de Router + Access Point
+
+| Router | Access Point |
+|---------|--------------|
+| Enruta tráfico | Transmite señal WiFi |
+| Puede asignar IP | No asigna IP |
+| Conecta redes | Extiende red inalámbrica |
+
+## Beneficios del AP
+
+- Permite movilidad
+- No cambia arquitectura
+- Escalable
+- Ideal para oficinas y centros comerciales
+
+---
+
+# 12. Conclusiones
+
+La topología en estrella extendida permitió integrar redes LAN, WLAN y WAN de forma funcional.
 
 Se validó:
 
-- Conectividad IP (ICMP).
-- Resolución de nombres (DNS).
-- Navegación web (HTTP sobre TCP).
+- Conectividad IP
+- Resolución DNS
+- Navegación HTTP exitosa
+- Comunicación Frame Relay entre routers
 
 ---
 
-# 8. Dificultades Encontradas
+# 13. Referencias (Formato IEEE)
 
-- Configuración incorrecta del gateway.
-- Errores iniciales en DNS.
-- Problemas de direccionamiento IP.
+[1] Cisco Systems, *Cisco Packet Tracer User Guide*, Cisco Networking Academy, 2023.  
+[2] A. S. Tanenbaum & D. J. Wetherall, *Computer Networks*, 5th ed., Pearson, 2011.  
+[3] J. F. Kurose & K. W. Ross, *Computer Networking: A Top-Down Approach*, 7th ed., Pearson, 2017.  
+[4] IEEE, *IEEE 802.11 Standard*, 2020.
 
----
+Videos consultados:
 
-# 9. Conclusiones
-
-- La topología estrella es adecuada para redes domésticas.
-- DHCP y DNS son fundamentales para la navegación web.
-- El modelo OSI permite comprender el flujo de datos.
-- Packet Tracer valida el funcionamiento realista de la red.
-
----
-
-# 10. Referencias (Formato IEEE)
-
-[1] Cisco Networking Academy, *Introduction to Networks v7.0*, Cisco Press, 2020.  
-[2] A. S. Tanenbaum y D. Wetherall, *Computer Networks*, 5th ed., Pearson, 2011.  
-[3] IETF, “RFC 791 – Internet Protocol,” 1981.  
-[4] IETF, “RFC 793 – Transmission Control Protocol,” 1981.  
+- https://www.youtube.com/watch?v=_r3fJi1s6Q4
+- https://www.youtube.com/watch?v=1LhbvbPcdQE
+- https://www.youtube.com/watch?v=VtY2Ak-fo0c
+- https://www.youtube.com/watch?v=IQakg45Fe5Q
+- https://www.youtube.com/watch?v=-_UabFPUVSo
+- https://www.youtube.com/watch?v=foKHWh3cD80
+- https://www.youtube.com/watch?v=YdM7yBrtAck
 
 ---
 
-# 11. Declaración de Uso de Inteligencia Artificial (Si aplica)
+# 14. Declaración de Uso de Inteligencia Artificial
 
-**IA utilizada:** ___________________________  
+Para el desarrollo de este laboratorio se utilizó **ChatGPT (OpenAI)** como apoyo para:
 
-**Preguntas realizadas:**  
-- _________________________________________  
+- Organización del contenido
+- Redacción técnica
+- Explicación teórica
 
-**Validación realizada por el equipo:**  
-- _________________________________________  
+La información fue validada mediante:
 
-**Aplicación en la topología:**  
-- _________________________________________  
+- Material oficial Cisco Networking Academy
+- Método de prueba y error en Packet Tracer
+
+---
+
+# Entrega Final
+
+Se entregó en la plataforma:
+
+- Link del video
+- Link del repositorio
+- Actas de reunión
+
+Entrega realizada antes de las 23:00.
